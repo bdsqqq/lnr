@@ -73,8 +73,14 @@ async function cleanupPreviousRuns() {
 await cleanupPreviousRuns();
 
 const TEST_TEAM_KEY = `E2E${Date.now().toString(36).slice(-4).toUpperCase()}`;
-const TEST_TEAM_NAME = `e2e-test-${Date.now()}`;
-const TEST_PROJECT_NAME = `e2e-project-${Date.now()}`;
+// letters only: linear rejects team names containing long digit runs (looks like a phone number)
+const RUN_SUFFIX = Array.from({ length: 8 }, () => String.fromCharCode(97 + Math.floor(Math.random() * 26))).join("");
+const TEST_TEAM_NAME = `e2e-test-${RUN_SUFFIX}`;
+const TEST_PROJECT_NAME = `e2e-project-${RUN_SUFFIX}`;
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const CYCLE_START = new Date(Date.now() + DAY_MS).toISOString().slice(0, 10);
+const CYCLE_END = new Date(Date.now() + 14 * DAY_MS).toISOString().slice(0, 10);
 
 let teamId: string;
 let issueId: string;
@@ -105,6 +111,7 @@ describe("e2e: mutations", () => {
     const result = await client.createTeam({
       name: TEST_TEAM_NAME,
       key: TEST_TEAM_KEY,
+      cyclesEnabled: true,
     });
     const team = await result.team;
     if (!team) throw new Error("failed to create test team");
@@ -142,9 +149,9 @@ describe("e2e: mutations", () => {
         "--name",
         "Test Cycle",
         "--starts-at",
-        "2026-03-01",
+        CYCLE_START,
         "--ends-at",
-        "2026-03-14"
+        CYCLE_END
       );
       expect(out).toContain("created cycle");
     });
