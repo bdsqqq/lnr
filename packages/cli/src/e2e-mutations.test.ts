@@ -73,8 +73,10 @@ async function cleanupPreviousRuns() {
 await cleanupPreviousRuns();
 
 const TEST_TEAM_KEY = `E2E${Date.now().toString(36).slice(-4).toUpperCase()}`;
-const TEST_TEAM_NAME = `e2e-test-${Date.now()}`;
-const TEST_PROJECT_NAME = `e2e-project-${Date.now()}`;
+// letters only: linear rejects team names containing long digit runs (looks like a phone number)
+const RUN_SUFFIX = Array.from({ length: 8 }, () => String.fromCharCode(97 + Math.floor(Math.random() * 26))).join("");
+const TEST_TEAM_NAME = `e2e-test-${RUN_SUFFIX}`;
+const TEST_PROJECT_NAME = `e2e-project-${RUN_SUFFIX}`;
 
 let teamId: string;
 let issueId: string;
