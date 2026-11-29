@@ -111,34 +111,30 @@ export async function createCycle(
   client: LinearClient,
   input: CreateCycleInput
 ): Promise<Cycle | null> {
-  try {
-    const payload = await client.createCycle({
-      teamId: input.teamId,
-      name: input.name,
-      description: input.description,
-      startsAt: new Date(input.startsAt),
-      endsAt: new Date(input.endsAt),
-    });
+  const payload = await client.createCycle({
+    teamId: input.teamId,
+    name: input.name,
+    description: input.description,
+    startsAt: new Date(input.startsAt),
+    endsAt: new Date(input.endsAt),
+  });
 
-    const cycle = await payload.cycle;
+  const cycle = await payload.cycle;
 
-    if (!cycle) {
-      return null;
-    }
-
-    return {
-      id: cycle.id,
-      number: cycle.number,
-      name: cycle.name,
-      description: cycle.description,
-      startsAt: cycle.startsAt,
-      endsAt: cycle.endsAt,
-      completedAt: cycle.completedAt,
-      progress: cycle.progress,
-    };
-  } catch {
+  if (!cycle) {
     return null;
   }
+
+  return {
+    id: cycle.id,
+    number: cycle.number,
+    name: cycle.name,
+    description: cycle.description,
+    startsAt: cycle.startsAt,
+    endsAt: cycle.endsAt,
+    completedAt: cycle.completedAt,
+    progress: cycle.progress,
+  };
 }
 
 export async function updateCycle(
@@ -146,31 +142,23 @@ export async function updateCycle(
   cycleId: string,
   input: UpdateCycleInput
 ): Promise<boolean> {
-  try {
-    const payload = await client.updateCycle(cycleId, {
-      name: input.name,
-      description: input.description,
-      startsAt: input.startsAt ? new Date(input.startsAt) : undefined,
-      endsAt: input.endsAt ? new Date(input.endsAt) : undefined,
-      completedAt: input.completedAt ? new Date(input.completedAt) : undefined,
-    });
+  const payload = await client.updateCycle(cycleId, {
+    name: input.name,
+    description: input.description,
+    startsAt: input.startsAt ? new Date(input.startsAt) : undefined,
+    endsAt: input.endsAt ? new Date(input.endsAt) : undefined,
+    completedAt: input.completedAt ? new Date(input.completedAt) : undefined,
+  });
 
-    return payload.success;
-  } catch {
-    return false;
-  }
+  return payload.success;
 }
 
 export async function deleteCycle(
   client: LinearClient,
   cycleId: string
 ): Promise<boolean> {
-  try {
-    const payload = await client.archiveCycle(cycleId);
-    return payload.success;
-  } catch {
-    return false;
-  }
+  const payload = await client.archiveCycle(cycleId);
+  return payload.success;
 }
 
 export async function getCycleIssues(

@@ -58,22 +58,14 @@ export async function markNotificationRead(
   client: LinearClient,
   id: string
 ): Promise<boolean> {
-  try {
-    const result = await client.updateNotification(id, { readAt: new Date() });
-    return result.success;
-  } catch {
-    return false;
-  }
+  const result = await client.updateNotification(id, { readAt: new Date() });
+  return result.success;
 }
 
 export async function archiveNotification(
   client: LinearClient,
   id: string
 ): Promise<boolean> {
-  try {
-    const result = await client.archiveNotification(id);
-    return result.success;
-  } catch {
-    return false;
-  }
+  const result = await client.archiveNotification(id);
+  return result.success;
 }

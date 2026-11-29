@@ -133,10 +133,6 @@ export async function deleteMilestone(
   client: LinearClient,
   id: string
 ): Promise<boolean> {
-  try {
-    const result = await client.deleteProjectMilestone(id);
-    return result.success;
-  } catch {
-    return false;
-  }
+  const result = await client.deleteProjectMilestone(id);
+  return result.success;
 }

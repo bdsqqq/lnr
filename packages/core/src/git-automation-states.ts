@@ -69,39 +69,35 @@ export async function createGitAutomationState(
   client: LinearClient,
   input: CreateGitAutomationStateInput
 ): Promise<GitAutomationState | null> {
-  try {
-    const payload = await client.createGitAutomationState({
-      teamId: input.teamId,
-      event: EVENT_TO_SDK[input.event],
-      stateId: input.stateId,
-      targetBranchId: input.targetBranchId,
-    });
+  const payload = await client.createGitAutomationState({
+    teamId: input.teamId,
+    event: EVENT_TO_SDK[input.event],
+    stateId: input.stateId,
+    targetBranchId: input.targetBranchId,
+  });
 
-    if (!payload.success) {
-      return null;
-    }
-
-    const g = payload.gitAutomationState;
-    const state = await g.state;
-    const targetBranch = g.targetBranch;
-    const team = await g.team;
-
-    return {
-      id: g.id,
-      event: g.event.toLowerCase() as GitAutomationEvent,
-      stateId: state?.id ?? null,
-      stateName: state?.name ?? null,
-      targetBranchId: targetBranch?.id ?? null,
-      targetBranchPattern: targetBranch?.branchPattern ?? null,
-      teamId: team?.id ?? input.teamId,
-      teamKey: team?.key,
-      createdAt: g.createdAt,
-      updatedAt: g.updatedAt,
-      archivedAt: g.archivedAt ?? null,
-    };
-  } catch {
+  if (!payload.success) {
     return null;
   }
+
+  const g = payload.gitAutomationState;
+  const state = await g.state;
+  const targetBranch = g.targetBranch;
+  const team = await g.team;
+
+  return {
+    id: g.id,
+    event: g.event.toLowerCase() as GitAutomationEvent,
+    stateId: state?.id ?? null,
+    stateName: state?.name ?? null,
+    targetBranchId: targetBranch?.id ?? null,
+    targetBranchPattern: targetBranch?.branchPattern ?? null,
+    teamId: team?.id ?? input.teamId,
+    teamKey: team?.key,
+    createdAt: g.createdAt,
+    updatedAt: g.updatedAt,
+    archivedAt: g.archivedAt ?? null,
+  };
 }
 
 export async function updateGitAutomationState(
@@ -109,27 +105,19 @@ export async function updateGitAutomationState(
   id: string,
   input: UpdateGitAutomationStateInput
 ): Promise<boolean> {
-  try {
-    const payload = await client.updateGitAutomationState(id, {
-      event: input.event ? EVENT_TO_SDK[input.event] : undefined,
-      stateId: input.stateId,
-      targetBranchId: input.targetBranchId,
-    });
+  const payload = await client.updateGitAutomationState(id, {
+    event: input.event ? EVENT_TO_SDK[input.event] : undefined,
+    stateId: input.stateId,
+    targetBranchId: input.targetBranchId,
+  });
 
-    return payload.success;
-  } catch {
-    return false;
-  }
+  return payload.success;
 }
 
 export async function deleteGitAutomationState(
   client: LinearClient,
   id: string
 ): Promise<boolean> {
-  try {
-    const payload = await client.deleteGitAutomationState(id);
-    return payload.success;
-  } catch {
-    return false;
-  }
+  const payload = await client.deleteGitAutomationState(id);
+  return payload.success;
 }
