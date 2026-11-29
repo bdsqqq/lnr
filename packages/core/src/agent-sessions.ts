@@ -96,13 +96,9 @@ export async function updateAgentSession(
   id: string,
   input: UpdateAgentSessionInput
 ): Promise<boolean> {
-  try {
-    const session = await client.agentSession(id);
-    const result = await session.update(input);
-    return result.success;
-  } catch {
-    return false;
-  }
+  const session = await client.agentSession(id);
+  const result = await session.update(input);
+  return result.success;
 }
 
 export async function getAgentSessionActivities(

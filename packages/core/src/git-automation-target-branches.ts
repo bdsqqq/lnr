@@ -71,33 +71,29 @@ export async function createGitAutomationTargetBranch(
   client: LinearClient,
   input: CreateGitAutomationTargetBranchInput
 ): Promise<GitAutomationTargetBranch | null> {
-  try {
-    const payload = await client.createGitAutomationTargetBranch({
-      teamId: input.teamId,
-      branchPattern: input.branchPattern,
-      isRegex: input.isRegex,
-    });
+  const payload = await client.createGitAutomationTargetBranch({
+    teamId: input.teamId,
+    branchPattern: input.branchPattern,
+    isRegex: input.isRegex,
+  });
 
-    if (!payload.success) {
-      return null;
-    }
-
-    const b = payload.targetBranch;
-    const team = await b.team;
-
-    return {
-      id: b.id,
-      branchPattern: b.branchPattern,
-      isRegex: b.isRegex,
-      teamId: team?.id ?? input.teamId,
-      teamKey: team?.key,
-      createdAt: b.createdAt,
-      updatedAt: b.updatedAt,
-      archivedAt: b.archivedAt ?? null,
-    };
-  } catch {
+  if (!payload.success) {
     return null;
   }
+
+  const b = payload.targetBranch;
+  const team = await b.team;
+
+  return {
+    id: b.id,
+    branchPattern: b.branchPattern,
+    isRegex: b.isRegex,
+    teamId: team?.id ?? input.teamId,
+    teamKey: team?.key,
+    createdAt: b.createdAt,
+    updatedAt: b.updatedAt,
+    archivedAt: b.archivedAt ?? null,
+  };
 }
 
 export async function updateGitAutomationTargetBranch(
@@ -105,26 +101,18 @@ export async function updateGitAutomationTargetBranch(
   id: string,
   input: UpdateGitAutomationTargetBranchInput
 ): Promise<boolean> {
-  try {
-    const payload = await client.updateGitAutomationTargetBranch(id, {
-      branchPattern: input.branchPattern,
-      isRegex: input.isRegex,
-    });
+  const payload = await client.updateGitAutomationTargetBranch(id, {
+    branchPattern: input.branchPattern,
+    isRegex: input.isRegex,
+  });
 
-    return payload.success;
-  } catch {
-    return false;
-  }
+  return payload.success;
 }
 
 export async function deleteGitAutomationTargetBranch(
   client: LinearClient,
   id: string
 ): Promise<boolean> {
-  try {
-    const payload = await client.deleteGitAutomationTargetBranch(id);
-    return payload.success;
-  } catch {
-    return false;
-  }
+  const payload = await client.deleteGitAutomationTargetBranch(id);
+  return payload.success;
 }

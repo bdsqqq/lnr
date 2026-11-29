@@ -69,36 +69,32 @@ export async function createView(
   client: LinearClient,
   input: CreateCustomViewInput
 ): Promise<CustomView | null> {
-  try {
-    const payload = await client.createCustomView({
-      name: input.name,
-      description: input.description,
-      icon: input.icon,
-      color: input.color,
-      filterData: input.filterData,
-      shared: input.shared,
-    });
+  const payload = await client.createCustomView({
+    name: input.name,
+    description: input.description,
+    icon: input.icon,
+    color: input.color,
+    filterData: input.filterData,
+    shared: input.shared,
+  });
 
-    const view = await payload.customView;
+  const view = await payload.customView;
 
-    if (!view) {
-      return null;
-    }
-
-    return {
-      id: view.id,
-      name: view.name,
-      description: view.description,
-      icon: view.icon,
-      color: view.color,
-      filterData: view.filterData as Record<string, unknown>,
-      shared: view.shared,
-      createdAt: view.createdAt,
-      updatedAt: view.updatedAt,
-    };
-  } catch {
+  if (!view) {
     return null;
   }
+
+  return {
+    id: view.id,
+    name: view.name,
+    description: view.description,
+    icon: view.icon,
+    color: view.color,
+    filterData: view.filterData as Record<string, unknown>,
+    shared: view.shared,
+    createdAt: view.createdAt,
+    updatedAt: view.updatedAt,
+  };
 }
 
 export async function updateView(
@@ -106,32 +102,24 @@ export async function updateView(
   viewId: string,
   input: UpdateCustomViewInput
 ): Promise<boolean> {
-  try {
-    const payload = await client.updateCustomView(viewId, {
-      name: input.name,
-      description: input.description,
-      icon: input.icon,
-      color: input.color,
-      filterData: input.filterData,
-      shared: input.shared,
-    });
+  const payload = await client.updateCustomView(viewId, {
+    name: input.name,
+    description: input.description,
+    icon: input.icon,
+    color: input.color,
+    filterData: input.filterData,
+    shared: input.shared,
+  });
 
-    return payload.success;
-  } catch {
-    return false;
-  }
+  return payload.success;
 }
 
 export async function deleteView(
   client: LinearClient,
   viewId: string
 ): Promise<boolean> {
-  try {
-    const payload = await client.deleteCustomView(viewId);
-    return payload.success;
-  } catch {
-    return false;
-  }
+  const payload = await client.deleteCustomView(viewId);
+  return payload.success;
 }
 
 function mapPreferencesValues(
